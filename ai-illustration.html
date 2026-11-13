@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 與插畫 — Caleb Huang</title>
+<meta name="description" content="黃昱碩 Caleb Huang 的 AI 插畫與 AI 生成音樂作品。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500&family=Noto+Sans+TC:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/lab.css">
+<link rel="stylesheet" href="assets/case.css">
+<style>
+.art-intro{padding:clamp(130px,16vw,170px) 0 clamp(40px,5vw,56px)}
+.art-intro h1{margin:0;font-size:clamp(30px,3.6vw,42px);font-weight:400;color:var(--ink);letter-spacing:-.01em;line-height:1.2}
+.art-intro p{margin:10px 0 0;color:var(--mute)}
+.gal .pair{margin-bottom:20px}
+.gal{margin-bottom:clamp(72px,9vw,110px)}
+.tracks{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.trk{display:grid;grid-template-columns:52px minmax(0,1fr);gap:16px;align-items:center;padding:18px 20px;border:1px solid var(--line);border-radius:14px;transition:border-color .3s,background .3s}
+.trk.is-on{border-color:var(--ink);background:#faf8f6}
+.trk button{width:52px;height:52px;border-radius:50%;border:1px solid var(--ink);background:none;cursor:pointer;display:grid;place-items:center;color:var(--ink);transition:background .3s,color .3s}
+.trk button:hover,.trk.is-on button{background:var(--ink);color:#fff}
+.trk button svg{width:16px;height:16px}
+.trk .t{display:flex;justify-content:space-between;gap:12px;font-size:15px;color:var(--ink);font-weight:500}
+.trk .t small{font-weight:300;color:var(--mute);font-size:12px;font-variant-numeric:tabular-nums}
+.trk .tag{font-size:12px;color:var(--mute)}
+.trk .bar{height:3px;background:var(--line);border-radius:3px;margin-top:10px;overflow:hidden;cursor:pointer}
+.trk .bar i{display:block;height:100%;width:0;background:#F2622E}
+@media (max-width:720px){.tracks{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <a class="brand" href="index.html" data-magnetic=".2">Caleb Huang</a>
+  <nav class="nav" aria-label="主選單">
+    <a class="ul hide-sm" href="index.html#funday" data-en="Work">作品</a>
+    <a class="ul" href="about.html" data-en="About">關於我</a>
+    <a class="ul is-current hide-sm" href="ai-illustration.html" data-en="AI &amp; Illustration">AI 與插畫</a>
+    <a class="ul hide-sm" href="http://www.linkedin.com/in/randy-huang-549384268" target="_blank" rel="noopener">LinkedIn</a>
+    <button class="lang" type="button" aria-label="切換語言 / Switch language">EN</button>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <section class="art-intro">
+    <h1><span class="line"><span data-en="AI &amp; Illustration">AI 與插畫</span></span></h1>
+    <p class="fade" data-en="Illustration, app visuals and music made with AI.">用 AI 創作的插畫、App 視覺與音樂。</p>
+  </section>
+
+  <div class="gal">
+  <div class="pair crop" data-r>
+    <figure style="--r:1.4"><div class="frame"><img src="https://static.wixstatic.com/media/8b2637_98f0c1cd78d24ef8be2913ddbb189bed~mv2.jpg/v1/fit/w_1400,h_1400,al_c,q_90,enc_auto/98f0c1cd.jpg" data-full="https://static.wixstatic.com/media/8b2637_98f0c1cd78d24ef8be2913ddbb189bed~mv2.jpg" alt="Hibernate for kids 兒童睡前故事 App 視覺" loading="lazy"></div></figure>
+    <figure style="--r:0.94"><div class="frame"><img src="https://static.wixstatic.com/media/8b2637_1c4017e22bc84bb58b7552996aef78cb~mv2.png/v1/fit/w_1400,h_1400,al_c,q_90,enc_auto/1c4017e2.png" data-full="https://static.wixstatic.com/media/8b2637_1c4017e22bc84bb58b7552996aef78cb~mv2.png" alt="AI 生成的北極熊插畫" loading="lazy"></div></figure>
+  </div>
+
+  <div class="pair crop" data-r>
+    <figure style="--r:0.985"><div class="frame"><img src="https://static.wixstatic.com/media/8b2637_caea8e239cff48b08f8995022dd3498c~mv2.png/v1/fit/w_1400,h_1400,al_c,q_90,enc_auto/caea8e23.png" data-full="https://static.wixstatic.com/media/8b2637_caea8e239cff48b08f8995022dd3498c~mv2.png" alt="端午節 AI 生成賀卡" loading="lazy"></div></figure>
+    <figure style="--r:1.33"><div class="frame"><img src="https://static.wixstatic.com/media/8b2637_b726188f48154161931f3ecd4ece41ef~mv2.jpg/v1/fit/w_1400,h_1400,al_c,q_90,enc_auto/b726188f.jpg" data-full="https://static.wixstatic.com/media/8b2637_b726188f48154161931f3ecd4ece41ef~mv2.jpg" alt="Day & Night Accompany App 視覺" loading="lazy"></div></figure>
+  </div>
+
+  <div class="pair crop" data-r>
+    <figure style="--r:1.15"><div class="frame"><img src="https://static.wixstatic.com/media/8b2637_b824b1b4232e483790e0e40527698921~mv2.png/v1/fit/w_1400,h_1400,al_c,q_90,enc_auto/b824b1b4.png" data-full="https://static.wixstatic.com/media/8b2637_b824b1b4232e483790e0e40527698921~mv2.png" alt="AI 插畫作品" loading="lazy"></div></figure>
+    <figure style="--r:0.75"><div class="frame"><img src="https://static.wixstatic.com/media/8b2637_e8ba6f3b9780418397004fb910f8f3e9~mv2.jpg/v1/fit/w_1400,h_1400,al_c,q_90,enc_auto/e8ba6f3b.jpg" data-full="https://static.wixstatic.com/media/8b2637_e8ba6f3b9780418397004fb910f8f3e9~mv2.jpg" alt="AI 插畫作品" loading="lazy"></div></figure>
+  </div>
+  </div>
+
+  <section class="row stack" data-r>
+    <h2>AI Music and Story</h2>
+    <div class="tracks">
+      <div class="trk">
+        <button type="button" aria-label="播放 Echoes of Night" data-src="https://music.wixstatic.com/mp3/8b2637_ae040ddf76d04612b63013c566e14283.mp3"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg></button>
+        <div><div class="t"><span>Echoes of Night</span><small class="time">01:58</small></div><span class="tag" data-en="AI-generated music">AI 生成音樂</span><div class="bar"><i></i></div></div>
+      </div>
+      <div class="trk">
+        <button type="button" aria-label="播放 Garden of Wonders" data-src="https://music.wixstatic.com/mp3/8b2637_3e798582f50b4e5fa3988b21cab4b4f7.mp3"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg></button>
+        <div><div class="t"><span>Garden of Wonders</span><small class="time">01:57</small></div><span class="tag" data-en="AI-generated music">AI 生成音樂</span><div class="bar"><i></i></div></div>
+      </div>
+      <div class="trk">
+        <button type="button" aria-label="播放 Sparkling Crystal" data-src="https://music.wixstatic.com/mp3/8b2637_6bf44d10c31a4838af2d8322c55db12d.mp3"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg></button>
+        <div><div class="t"><span>Sparkling Crystal</span><small class="time">03:22</small></div><span class="tag" data-en="AI-generated music">AI 生成音樂</span><div class="bar"><i></i></div></div>
+      </div>
+      <div class="trk">
+        <button type="button" aria-label="播放 Echoes of Serenity" data-src="https://music.wixstatic.com/mp3/8b2637_4a86e774f09247feb25905cce7dce31d.mp3"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg></button>
+        <div><div class="t"><span>Echoes of Serenity</span><small class="time">01:40</small></div><span class="tag" data-en="AI-generated music">AI 生成音樂</span><div class="bar"><i></i></div></div>
+      </div>
+    </div>
+  </section>
+  <div style="height:clamp(56px,7vw,80px)"></div>
+</main>
+
+<footer class="talk"><div class="row">
+  <span>©2026 Caleb Huang<span class="loc" data-en="Taipei, Taiwan">台灣・台北</span></span>
+  <a class="ul" href="http://www.linkedin.com/in/randy-huang-549384268" target="_blank" rel="noopener">LinkedIn</a>
+</div></footer>
+
+<div class="lightbox" hidden><img alt=""></div>
+<div class="cur" aria-hidden="true"><span></span></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="assets/lab.js"></script>
+<script src="assets/case.js"></script>
+<script>
+(function(){
+  var PLAY='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>', PAUSE='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z" fill="currentColor"/></svg>', cur=null, audio=new Audio();
+  audio.preload='none';
+  function fmt(s){ s=Math.max(0,Math.floor(s||0)); return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0'); }
+  function reset(t){ if(!t) return; t.classList.remove('is-on'); t.querySelector('button').innerHTML=PLAY; }
+  document.querySelectorAll('.trk').forEach(function(t){
+    var b=t.querySelector('button'), bar=t.querySelector('.bar'), time=t.querySelector('.time'), total=time.textContent;
+    t._total=total;
+    b.addEventListener('click',function(){
+      if(cur===t && !audio.paused){ audio.pause(); return; }
+      if(cur!==t){ if(cur){ reset(cur); cur.querySelector('.bar i').style.width='0'; cur.querySelector('.time').textContent=cur._total; } cur=t; audio.src=b.dataset.src; }
+      audio.play();
+    });
+    bar.addEventListener('click',function(e){ if(cur!==t||!audio.duration) return; var r=bar.getBoundingClientRect(); audio.currentTime=audio.duration*(e.clientX-r.left)/r.width; });
+  });
+  audio.addEventListener('play',function(){ if(cur){ cur.classList.add('is-on'); cur.querySelector('button').innerHTML=PAUSE; } });
+  audio.addEventListener('pause',function(){ reset(cur); });
+  audio.addEventListener('timeupdate',function(){ if(!cur||!audio.duration) return; cur.querySelector('.bar i').style.width=(audio.currentTime/audio.duration*100)+'%'; cur.querySelector('.time').textContent=fmt(audio.currentTime)+' / '+cur._total; });
+  audio.addEventListener('ended',function(){ reset(cur); });
+})();
+</script>
+</body>
+</html>
