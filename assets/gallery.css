@@ -74,3 +74,8 @@ body{background:var(--bg);color:var(--ink);font-family:"Hanken Grotesk","Noto Sa
 .g4 .kpi b{font-size:22px;font-weight:400;color:var(--ink);letter-spacing:-.02em}
 
 @media (max-width:640px){.media{border-radius:10px}.legal{flex-direction:column;gap:6px}}
+
+/* card focus: no black frame; keyboard focus shows as the hover zoom + underlined title */
+.work:focus,.work:focus-visible{outline:none}
+.work:focus-visible .zoom{transform:scale(1.035)}
+.work:focus-visible .ttl b{text-decoration:underline;text-underline-offset:6px}
