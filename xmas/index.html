@@ -2,6 +2,14 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=GTM-WTQKKBS3"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="2026 中央神召會聖誕主日『聖誕歌的秘密』｜12 月 20 日（日）上午 10:00｜台北市內湖區行愛路 78 巷 28 號 6 樓之 5">
 <meta property="og:type" content="website">
@@ -36,7 +44,6 @@ body{background:#020a22;color:var(--cream);font:16px/1.65 "Noto Sans TC",system-
 .hills{left:0;bottom:0;width:100%;display:block}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<script data-goatcounter="https://cag-xmas2026.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
 <div class="backdrop"></div>
@@ -361,7 +368,7 @@ body{background:#020a22;color:var(--cream);font:16px/1.65 "Noto Sans TC",system-
   const setIcon=()=>{mute.textContent=muted?'✕':'♪';mute.setAttribute('aria-label',muted?'開啟音樂':'關閉音樂');mute.classList.toggle('playing',!muted&&!bgm.paused)};
   const startMusic=()=>{if(muted)return;initAudio();if(bgm.paused)bgm.play().then(setIcon).catch(setIcon);else setIcon()};
   bgm.volume=.45;
-  const track=(p,t)=>{try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:p,title:t,event:true})}catch(e){}};
+  const track=(p,t)=>{try{window.gtag&&gtag('event',p.replace(/-/g,'_'),{step_name:t})}catch(e){}};
   const show=(el,on)=>{el.classList.toggle('off',!on);on?el.removeAttribute('aria-hidden'):el.setAttribute('aria-hidden','true')};
   let T=[]; const at=(ms,fn)=>T.push(setTimeout(fn,ms));
   const cut=(from,to,ms,after)=>{at(ms,()=>veil.classList.add('on'));at(ms+1150,()=>{show(from,false);show(to,true);veil.classList.remove('on');after&&after()})};
