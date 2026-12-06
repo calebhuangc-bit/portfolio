@@ -36,6 +36,7 @@ body{background:#020a22;color:var(--cream);font:16px/1.65 "Noto Sans TC",system-
 .hills{left:0;bottom:0;width:100%;display:block}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<script data-goatcounter="https://cag-xmas2026.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
 <div class="backdrop"></div>
@@ -360,12 +361,14 @@ body{background:#020a22;color:var(--cream);font:16px/1.65 "Noto Sans TC",system-
   const setIcon=()=>{mute.textContent=muted?'✕':'♪';mute.setAttribute('aria-label',muted?'開啟音樂':'關閉音樂');mute.classList.toggle('playing',!muted&&!bgm.paused)};
   const startMusic=()=>{if(muted)return;initAudio();if(bgm.paused)bgm.play().then(setIcon).catch(setIcon);else setIcon()};
   bgm.volume=.45;
+  const track=(p,t)=>{try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:p,title:t,event:true})}catch(e){}};
   const show=(el,on)=>{el.classList.toggle('off',!on);on?el.removeAttribute('aria-hidden'):el.setAttribute('aria-hidden','true')};
   let T=[]; const at=(ms,fn)=>T.push(setTimeout(fn,ms));
   const cut=(from,to,ms,after)=>{at(ms,()=>veil.classList.add('on'));at(ms+1150,()=>{show(from,false);show(to,true);veil.classList.remove('on');after&&after()})};
 
   const start=()=>{
     if(env.classList.contains('open'))return;
+    track('open-envelope','打開信封');
     startMusic();
     env.classList.add('open');
     at(1300,()=>env.classList.add('go'));
@@ -373,12 +376,12 @@ body{background:#020a22;color:var(--cream);font:16px/1.65 "Noto Sans TC",system-
     at(2900+5200,()=>s2.classList.add('horn-out'));                     // 人物淡出
     at(2900+5600,()=>s2.classList.add('tree-up'));                      // 樹同時浮現
     cut(s2,s3,2900+8700,()=>{s3.classList.add('run');at(900,()=>s3.classList.add('lit'));at(2200,()=>s3.classList.add('holy'));at(3300,()=>s3.classList.add('zoom'))});
-    cut(s3,s4,12750+5000,()=>{replay.classList.add('show');s4.scrollTop=0});
+    cut(s3,s4,12750+5000,()=>{replay.classList.add('show');s4.scrollTop=0;track('reach-card','看到邀請卡')});
   };
   s1.addEventListener('click',start);
   s1.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();start()}});
 
-  replay.addEventListener('click',()=>{
+  replay.addEventListener('click',()=>{track('replay','重播');
     T.forEach(clearTimeout);T=[];
     s2.className='scene';s3.className='scene';
     [s2,s3,s4].forEach(s=>show(s,false));
@@ -387,6 +390,7 @@ body{background:#020a22;color:var(--cream);font:16px/1.65 "Noto Sans TC",system-
     if(!muted){bgm.currentTime=0;}
     setTimeout(start,500);
   });
+  document.querySelector('.map').addEventListener('click',()=>track('map','點地圖導航'));
   mute.addEventListener('click',e=>{e.stopPropagation();muted=!muted;if(!muted&&env.classList.contains('open'))startMusic();if(out)out.gain.value=muted?0:1;bgm.muted=muted;setIcon()});
 }
 </script>
