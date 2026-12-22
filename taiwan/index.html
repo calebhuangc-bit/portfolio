@@ -2,7 +2,7 @@
 <html lang="zh-Hant" data-lang="zh">
 <head>
 <meta charset="utf-8">
-<title>史蒂芬台灣三日行程</title>
+<title>台灣三日行程</title>
 <meta name="description" content="Three days in Taiwan, April 17 to 19, 2027. 台灣三日行程，中英對照。">
 <meta name="robots" content="noindex">
 <meta property="og:title" content="Three days in Taiwan 台灣三日行程">
@@ -92,7 +92,7 @@ footer{border-top:1px solid var(--line);padding-block:28px 48px;font-size:15px;c
  <div id="lang" role="group" aria-label="Language 語言"><button id="zh" type="button" lang="zh-Hant">中文</button><button id="en" type="button" lang="en">EN</button></div>
 </div></nav>
 <header><img id="hero" src="images/hero.jpg" alt="">
- <div class="w"><h1><span class="zh">史蒂芬台灣三日行程</span><span class="en">Three days in Taiwan</span></h1>
+ <div class="w"><h1><span class="zh">台灣三日行程</span><span class="en">Three days in Taiwan</span></h1>
  <p><span class="zh">2027 年 4 月 17 日（六）到 19 日（一）</span><span class="en">Saturday, April 17 to Monday, April 19, 2027</span></p></div>
 </header>
 <main id="main"></main>
@@ -108,7 +108,7 @@ const fig=(p,z,e)=>{const c=C[p];return `<figure><div class="pic"><img src="imag
 // p: photo file, h: time, n: name [zh,en], d: description, k: visiting note
 const days=[
 {id:'day1',c:'d1',date:['4 月 17 日，星期六','Saturday, April 17'],title:['台北市區','Central Taipei'],stops:[
- {p:'airport',h:['早上','AM'],n:['桃園機場接機','Pickup at Taoyuan Airport'],d:['接到史蒂芬後，一起進台北市區。','We meet you at the airport and ride into the city together.']},
+ {p:'airport',h:['早上','AM'],n:['桃園機場接機','Pickup at Taoyuan Airport'],d:['在機場會合後，一起進台北市區。','We meet you at the airport and ride into the city together.']},
  {p:'station',h:'10:30',n:['台北車站放行李','Drop bags at Taipei Main Station'],d:['從機場進市區的第一站，機場捷運、高鐵、火車和捷運都在這裡。小件行李先放置物櫃，晚上再回來拿。','Our first stop in the city, where the airport line, high-speed rail, trains and metro all meet. Small bags go in a locker until we come back tonight.']},
  {p:'guesthouse',h:'11:00',n:['台北賓館、總統府外觀','Taipei Guest House and the Presidential Office exterior'],d:['1901 年落成的總督官邸，現在是接待國賓的地方，一年只開放幾天，4/17 剛好有開。看完再走去看總統府的紅磚外觀。','Built in 1901 as the Japanese governor-general’s residence and now used to receive state guests. It opens to the public only a few days a year, and April 17 is one of them. Afterwards we walk over to see the red-brick Presidential Office from outside.'],k:['免預約，15:30 停止入館','No booking needed. Last entry 15:30']},
  {p:'museum',h:'12:15',n:['國立臺灣博物館','National Taiwan Museum'],d:['台灣最早的公立博物館，1908 年成立。這棟圓頂建築在 1915 年完工，就在二二八和平公園旁邊。','Taiwan’s oldest public museum, founded in 1908. The domed building was finished in 1915 and stands at the edge of 228 Peace Memorial Park.'],k:['週六開到 17:00','Open until 17:00']},
@@ -125,7 +125,7 @@ const days=[
  {h:'18:30',n:['搭紅線去圓山','Red line to Yuanshan'],d:['圓山站 1 號出口有飯店免費接駁車。','The hotel runs a free shuttle from Exit 1 of Yuanshan station.']},
  {p:'grand',h:'19:30',n:['圓山大飯店松鶴餐廳','Songhe buffet at The Grand Hotel'],d:['晚餐吃到飽，自己取餐。餐廳在台北最有名的宮殿式飯店，紅柱金瓦的主樓 1973 年落成。','All-you-can-eat dinner, self-service, in Taipei’s famous palace-style hotel. The main building, with its red columns and golden roof, dates from 1973.'],k:['要先訂位','Booking required']}]},
 {id:'day3',c:'d3',date:['4 月 19 日，星期一','Monday, April 19'],title:['總統府、外縣市','Presidential Office and a trip out of Taipei'],stops:[
- {p:'president',h:'09:00',n:['總統府入內參觀','Inside the Presidential Office'],d:['1919 年完工，原本是日治時期的總督府，現在總統還在這裡辦公。','Finished in 1919 as the Japanese governor-general’s office. Taiwan’s president still works here today.'],k:['史蒂芬要帶護照，11:30 最後入場，不能帶大包包和食物','Bring your passport. Last entry 11:30. No large bags or food']}]}];
+ {p:'president',h:'09:00',n:['總統府入內參觀','Inside the Presidential Office'],d:['1919 年完工，原本是日治時期的總督府，現在總統還在這裡辦公。','Finished in 1919 as the Japanese governor-general’s office. Taiwan’s president still works here today.'],k:['記得帶護照，11:30 最後入場，不能帶大包包和食物','Bring your passport. Last entry 11:30. No large bags or food']}]}];
 const opts=[
  {p:'yingge',n:['鶯歌、三峽','Yingge and Sanxia'],far:['火車約 30 分鐘','About 30 minutes by train'],d:['台灣的陶瓷之鄉。看陶瓷博物館、自己捏陶，再去三峽的紅磚老街。離家最近。','Taiwan’s pottery town. See the ceramics museum, make your own piece, then visit the red-brick old street in Sanxia. This is the closest to home.'],k:['陶瓷博物館週一有開，到 17:00','The ceramics museum is open this Monday until 17:00'],best:1},
  {p:'daxi',n:['桃園大溪','Daxi, Taoyuan'],far:['捷運轉客運約 1.5 小時','About 1.5 hours by metro and bus'],d:['日治時期留下來的巴洛克式老街，還有豆干小吃。','An old street of baroque shopfronts from the Japanese era, known for its dried tofu.'],k:['老街可以逛，木藝生態博物館週一休館','The street is open, but the wood art museum closes on Mondays']},
