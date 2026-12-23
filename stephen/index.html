@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+<meta name="referrer" content="no-referrer">
+<title>Merry Christmas, Stephen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,500&family=Noto+Serif+TC:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0a1024; --frost:#eef1f7; --mist:rgba(238,241,247,.64);
+  --gold:#c9a24e; --gold-2:#f1dca3; --pine:#1f3d33; --paper:#f7f2e7; --text:#2c2b33; --muted:#77727f; --ember:#a8323d;
+  --zh:'Noto Serif TC','Songti TC',serif; --lat:'Fraunces',Georgia,serif;
+  --pw:min(40vw, 470px, calc((100vh - 120px) / 1.38));
+  --ph:calc(var(--pw) * 1.38);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:var(--zh);color:var(--frost);background:var(--ink);overflow:hidden;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+
+.sky{position:fixed;inset:0;background:
+  radial-gradient(1200px 700px at 50% 120%,#1a2a55 0%,transparent 60%),
+  radial-gradient(900px 500px at 15% -10%,#1b1f45 0%,transparent 60%),
+  linear-gradient(#070b1a,#0a1024 50%,#0d1530)}
+#stars{position:fixed;inset:0;pointer-events:none}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:30}
+
+.act{position:fixed;inset:0;display:grid;place-items:center;opacity:0;visibility:hidden;z-index:10}
+.act.on{opacity:1;visibility:visible}
+
+/* ---------- 1 信封 ---------- */
+.env{
+  width:min(86vw,560px);aspect-ratio:1.55;position:relative;border-radius:4px;
+  background:linear-gradient(165deg,#15203f,#0c1430 60%,#0a1127);
+  box-shadow:0 40px 90px -20px rgba(0,0,0,.8),0 0 0 1px rgba(214,180,106,.25);
+  display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;cursor:pointer;
+}
+.env::before{content:"";position:absolute;inset:14px;border:1px solid rgba(214,180,106,.35);border-radius:2px;pointer-events:none}
+.env .to{font-size:15px;color:var(--mist);letter-spacing:.2em}
+.env .name{font-family:var(--lat);font-size:clamp(60px,11vw,100px);font-weight:300;font-style:italic;line-height:1;letter-spacing:-.02em;
+  background:linear-gradient(100deg,var(--gold-2),#d6b46a 45%,#b08d3f 70%,var(--gold-2));background-size:300% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:foil 7s linear infinite;padding:0 .1em}
+@keyframes foil{to{background-position:300% 0}}
+.env .from{font-size:13px;color:var(--mist);letter-spacing:.12em}
+.env .open{margin-top:18px;font-size:14px;letter-spacing:.4em;padding:10px 20px 10px 26px;border:1px solid rgba(214,180,106,.5);border-radius:999px;color:var(--gold-2);transition:background .3s}
+.env:hover .open{background:rgba(214,180,106,.12)}
+.stamp{position:absolute;top:22px;right:22px;width:64px;height:78px;padding:5px;
+  background:radial-gradient(circle at 0 0,transparent 3px,#efe6cf 3.5px) 0 0/8px 8px;transform:rotate(5deg);box-shadow:0 4px 10px rgba(0,0,0,.35)}
+.stamp .in{width:100%;height:100%;background:#1c2a50;display:grid;place-items:center;overflow:hidden}
+.stamp .in img{width:100%;height:100%;object-fit:cover}
+.stamp .in svg{width:28px;height:28px}
+.postmark{position:absolute;top:34px;right:78px;width:70px;height:70px;border:1.5px solid rgba(241,220,163,.4);border-radius:50%;
+  display:grid;place-items:center;text-align:center;font-size:9px;letter-spacing:.12em;color:rgba(241,220,163,.55);line-height:1.5;transform:rotate(-12deg)}
+
+/* ---------- 2 登機證 ---------- */
+.ticket{width:min(88vw,520px);background:var(--paper);color:var(--text);border-radius:12px;overflow:hidden;position:relative;box-shadow:0 40px 80px -24px rgba(0,0,0,.8)}
+.ticket .top{background:var(--pine);color:var(--paper);padding:13px 20px;font-size:13px;display:flex;justify-content:space-between;letter-spacing:.14em}
+.ticket .top span:last-child{font-family:var(--lat);font-style:italic;letter-spacing:.02em}
+.ticket .mid{padding:22px 20px 16px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px}
+.ticket .code{font-family:var(--lat);font-size:clamp(40px,8vw,56px);font-weight:500;line-height:1}
+.ticket .city{font-size:13px;color:var(--muted);margin-top:6px;letter-spacing:.08em}
+.ticket .arrow{color:var(--gold);width:36px;height:36px}
+.ticket .tear{border-top:1px dashed #cfc8b8;margin:0 12px;position:relative}
+.ticket .tear::before,.ticket .tear::after{content:"";position:absolute;top:-11px;width:22px;height:22px;border-radius:50%;background:var(--ink)}
+.ticket .tear::before{left:-23px}.ticket .tear::after{right:-23px}
+.ticket .bot{padding:14px 20px 8px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;font-size:12px;color:var(--muted);letter-spacing:.06em}
+.ticket .bot b{display:block;font-weight:600;color:var(--text);font-size:16px;margin-top:3px;letter-spacing:.04em}
+.ticket .bar{height:30px;margin:10px 20px 18px;background:repeating-linear-gradient(90deg,#222 0 2px,transparent 2px 4px,#222 4px 5px,transparent 5px 8px,#222 8px 11px,transparent 11px 13px);opacity:.75}
+.boarded{position:absolute;right:26px;top:66px;width:112px;height:112px;border:3px double var(--ember);border-radius:50%;
+  display:grid;place-items:center;text-align:center;color:var(--ember);font-weight:700;font-size:20px;letter-spacing:.2em;line-height:1.3;opacity:0}
+.boarded small{display:block;font-family:var(--lat);font-style:italic;font-weight:500;font-size:11px;letter-spacing:.04em}
+
+/* ---------- 3 地圖 + 卡片 ---------- */
+#act3{display:block;background:#0c1838}
+#map{position:absolute;inset:0;width:100%;height:100%}
+.ghost{fill:none;stroke:rgba(241,220,163,.4);stroke-width:2;stroke-dasharray:3 10;stroke-linecap:round}
+.glow{fill:none;stroke:rgba(246,227,168,.28);stroke-width:9;stroke-linecap:round}
+.trail{fill:none;stroke:#f6e3a8;stroke-width:3;stroke-linecap:round}
+.dot{fill:#f6e3a8}.ring{fill:none;stroke:#f6e3a8;stroke-width:2}
+.lbl-zh{font-family:var(--lat);font-style:italic;font-weight:500;font-size:28px;fill:#eef1f7;paint-order:stroke;stroke:rgba(8,13,32,.85);stroke-width:6px;stroke-linejoin:round;letter-spacing:2px}
+.lbl-en{font-family:var(--lat);font-style:italic;font-size:17px;fill:#f1dca3;paint-order:stroke;stroke:rgba(8,13,32,.85);stroke-width:5px;stroke-linejoin:round}
+.shade{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 45%,rgba(5,8,20,.6))}
+.dim{position:absolute;inset:0;background:rgba(5,8,20,1);opacity:0;pointer-events:none}
+
+.hud{position:absolute;left:0;right:0;bottom:calc(clamp(20px,6vh,56px) + 52px);text-align:center;opacity:0;z-index:4}
+.hud .km{display:inline-block;position:relative;font-family:var(--lat);font-style:italic;font-weight:300;font-size:clamp(40px,6vw,68px);line-height:1;font-variant-numeric:tabular-nums;text-shadow:0 2px 14px rgba(0,0,0,.85)}
+.hud .km small{position:absolute;left:100%;bottom:.18em;font-family:var(--zh);font-style:normal;font-size:16px;color:var(--mist);margin-left:8px}
+.hud .status{margin-top:10px;font-size:15px;letter-spacing:.2em;color:var(--gold-2);text-shadow:0 1px 8px rgba(0,0,0,.9)}
+
+/* ---- the card ---- */
+.fly{position:absolute;left:50%;top:50%;width:calc(var(--pw) * 2);height:var(--ph);margin-left:calc(var(--pw) * -1);margin-top:calc(var(--ph) * -.5 - 24px);perspective:2600px;z-index:6;opacity:0}
+.spread{position:relative;width:100%;height:100%}
+.panel,.cover{position:absolute;left:50%;top:0;width:50%;height:100%}
+.panel{background:var(--paper);color:var(--text);box-shadow:0 40px 80px -30px rgba(0,0,0,.85);border-radius:0 4px 4px 0}
+.cover{transform-origin:left center;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;z-index:2;will-change:transform}
+.face.front{transform:translateZ(1px)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+.face.front{border-radius:0 4px 4px 0;box-shadow:0 40px 80px -30px rgba(0,0,0,.85)}
+.face.back{transform:rotateY(180deg) translateZ(1px);background:var(--paper);color:var(--text);border-radius:4px 0 0 4px;visibility:hidden}
+.cover.turned .face.back{visibility:visible}
+.cover.turned .face.front{visibility:hidden}
+.fly:not(.live) .pimg img,.fly:not(.live) .mphoto img,.fly:not(.live) .orb{animation-play-state:paused}
+.fly:not(.live) .orb{opacity:0!important}
+.paper::after{content:"";position:absolute;inset:0;pointer-events:none;background:
+  url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .06 0'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>")}
+.panel.paper::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.16),rgba(0,0,0,0) 8%)}
+.face.back.paper::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:3;background:linear-gradient(270deg,rgba(0,0,0,.16),rgba(0,0,0,0) 8%)}
+.inner-frame{position:absolute;inset:calc(var(--pw) * .03);border:1px solid rgba(201,162,78,.5);pointer-events:none}
+
+/* cover front */
+.cv{background:radial-gradient(120% 90% at 50% 0%,#1d2b52,#0e1633 60%,#0a1127)}
+.cv .inner-frame{border-color:rgba(241,220,163,.45)}
+.cv .inner-frame::after{content:"";position:absolute;inset:6px;border:1px solid rgba(241,220,163,.2)}
+.cv .wrap{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:calc(var(--pw) * .025)}
+.cv .flake{width:calc(var(--pw) * .16);height:calc(var(--pw) * .16);color:var(--gold-2);opacity:.9}
+.cv .en{font-family:var(--lat);font-style:italic;font-weight:300;font-size:calc(var(--pw) * .1);line-height:1;
+  background:linear-gradient(100deg,var(--gold-2),#d6b46a 45%,#b08d3f 70%,var(--gold-2));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:foil 7s linear infinite;padding:0 .1em}
+.cv .zh{font-weight:700;font-size:calc(var(--pw) * .085);letter-spacing:.24em;padding-left:.24em;color:var(--frost)}
+.cv .rule{width:calc(var(--pw) * .18);height:1px;background:linear-gradient(90deg,transparent,var(--gold-2),transparent);margin:calc(var(--pw) * .02) 0}
+.cv .to{font-size:calc(var(--pw) * .034);letter-spacing:.3em;color:var(--mist)}
+.cv .tap{position:absolute;bottom:calc(var(--pw) * .07);left:0;right:0;text-align:center;padding-left:.3em;font-size:12px;letter-spacing:.3em;color:rgba(241,220,163,.6);opacity:0}
+
+/* inside left: photo */
+.pl .wrap{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--pw) * .05);padding:calc(var(--pw) * .08)}
+.polar{position:relative;background:#fff;padding:calc(var(--pw) * .025) calc(var(--pw) * .025) calc(var(--pw) * .1);width:100%;box-shadow:0 14px 30px -14px rgba(0,0,0,.45);transform:rotate(-2deg)}
+.pimg{position:relative;aspect-ratio:3/2;overflow:hidden;background:#000}
+.pimg img{position:absolute;inset:-4%;width:108%;height:108%;object-fit:cover;animation:push 16s ease-in-out infinite alternate}
+@keyframes push{from{transform:scale(1.07) translate(1%,1%)}to{transform:scale(1) translate(-1%,-.5%)}}
+.orb{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(241,220,163,.55),rgba(241,220,163,0) 70%);mix-blend-mode:screen;pointer-events:none;animation:float linear infinite;will-change:transform,opacity}
+@keyframes float{0%{transform:translateY(0);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translateY(-110px);opacity:0}}
+.pglass{display:none;position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.24) 46%,rgba(255,255,255,.05) 52%,transparent 64%);transform:translateX(-120%);mix-blend-mode:screen;pointer-events:none}
+.pcap{position:absolute;left:0;right:0;bottom:calc(var(--pw) * .028);text-align:center;font-family:var(--lat);font-style:italic;font-size:calc(var(--pw) * .033);color:#555}
+.tape{position:absolute;top:-10px;left:50%;width:28%;height:20px;transform:translateX(-50%) rotate(-3deg);background:rgba(201,162,78,.5);z-index:2}
+.leg{display:flex;align-items:center;gap:10px;font-size:calc(var(--pw) * .03);color:var(--muted);letter-spacing:.12em}
+.leg svg{width:18px;height:18px;color:var(--gold)}
+.leg b{font-weight:600;color:var(--text)}
+
+/* inside right: letter */
+.letter .wrap{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:calc(var(--pw) * .1) calc(var(--pw) * .09)}
+.letter h1{font-weight:700;font-size:calc(var(--pw) * .068);line-height:1.25;letter-spacing:.06em;color:var(--ember)}
+.letter h1 .en{display:block;font-family:var(--lat);font-style:italic;font-weight:300;letter-spacing:-.01em;font-size:1.08em;color:var(--pine)}
+.letter .rule{width:40px;height:1px;background:var(--gold);margin:calc(var(--pw) * .04) 0}
+.letter p{font-size:max(13px,calc(var(--pw) * .032));line-height:1.9;letter-spacing:.03em;color:#3a3942;margin-bottom:calc(var(--pw) * .028)}
+.letter .sig{margin-top:calc(var(--pw) * .025);font-size:max(13px,calc(var(--pw) * .031));letter-spacing:.1em;color:var(--gold)}
+.mphoto{display:none}
+
+.ctl{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);display:flex;gap:8px;z-index:40;opacity:0;pointer-events:none;transition:opacity .5s}
+.ctl.on{opacity:1;pointer-events:auto}
+.ctl button{white-space:nowrap;font-size:13px;letter-spacing:.1em;padding:8px 16px;border:1px solid rgba(238,241,247,.22);border-radius:999px;color:var(--mist);background:rgba(10,16,36,.8)}
+.ctl button:hover{color:var(--frost);border-color:rgba(238,241,247,.45)}
+.skip{position:fixed;left:50%;transform:translateX(-50%);bottom:clamp(16px,4vh,32px);white-space:nowrap;z-index:40;font-size:13px;letter-spacing:.1em;color:var(--mist);padding:8px 14px;border:1px solid rgba(238,241,247,.22);border-radius:999px;background:rgba(8,13,32,.8);opacity:0;pointer-events:none;transition:opacity .4s}
+.skip.on{opacity:1;pointer-events:auto}
+.env:focus-visible,.ctl button:focus-visible,.skip:focus-visible{outline:2px solid var(--gold-2);outline-offset:3px}
+
+/* ---- phone: single panel card ---- */
+@media (max-width:760px), (orientation:portrait) and (max-width:1100px){
+  :root{--pw:min(88vw, 640px);--ph:min(calc(var(--pw) * 2), calc(100vh - 140px))}
+  .panel.letter{background:var(--paper) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .06 0'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>");background-attachment:local}
+  .panel.letter::before,.panel.letter::after,.panel.letter>.inner-frame{display:none}
+  .letter .wrap::before{content:"";position:absolute;inset:calc(var(--pw) * .03);border:1px solid rgba(201,162,78,.5);pointer-events:none}
+  .letter .wrap{justify-content:center}
+  .cv .wrap{gap:calc(var(--pw) * .035)}
+  .fly{width:var(--pw);margin-left:calc(var(--pw) * -.5)}
+  .panel,.cover{left:0;width:100%}
+  .cover .face.back{display:none!important}
+  .panel{border-radius:4px;overflow-y:auto}
+  .letter .wrap{position:relative;inset:auto;min-height:100%;justify-content:flex-start;padding:calc(var(--pw) * .09) calc(var(--pw) * .08) calc(var(--pw) * .12)}
+  .mphoto{display:block;position:relative;aspect-ratio:3/2;overflow:hidden;margin-bottom:22px;box-shadow:0 10px 24px -12px rgba(0,0,0,.5);border:6px solid #fff;transform:rotate(-1.5deg)}
+  .mphoto img{position:absolute;inset:-4%;width:108%;height:108%;object-fit:cover;animation:push 16s ease-in-out infinite alternate}
+  .letter h1{font-size:max(26px,calc(var(--pw) * .066))}.letter p{font-size:max(15px,calc(var(--pw) * .034))}.letter .sig{font-size:max(14px,calc(var(--pw) * .032))}
+  .postmark{display:none}
+  .boarded{width:88px;height:88px;font-size:16px;top:60px;right:16px}
+}
+.lang{position:fixed;top:14px;right:14px;z-index:45;display:flex;border:1px solid rgba(238,241,247,.25);border-radius:999px;background:rgba(8,13,32,.8);padding:3px;font-size:12px;letter-spacing:.08em}
+.lang span{padding:5px 11px;border-radius:999px;color:var(--mist);transition:background .25s,color .25s}
+html[lang=en] .lang span[data-l=en],html[lang=zh-Hant] .lang span[data-l=zh]{background:var(--gold-2);color:#1a1f33}
+.lang:focus-visible{outline:2px solid var(--gold-2);outline-offset:3px}
+/* English typography */
+html[lang=en] .env .to,html[lang=en] .env .from{font-family:var(--lat);font-style:italic;letter-spacing:.04em;font-size:16px}
+html[lang=en] .env .open{font-family:var(--lat);letter-spacing:.3em}
+html[lang=en] .ticket .city,html[lang=en] .ticket .bot,html[lang=en] .ticket .top span:first-child{font-family:var(--lat)}
+html[lang=en] .boarded{font-family:var(--lat);font-size:15px;letter-spacing:.14em}
+html[lang=en] .cv .to,html[lang=en] .cv .tap{font-family:var(--lat);letter-spacing:.32em}
+html[lang=en] .leg{font-family:var(--lat);letter-spacing:.04em}
+html[lang=en] .letter h1{font-family:var(--lat);font-weight:500;letter-spacing:-.01em;font-size:calc(var(--pw) * .074);line-height:1.15}
+html[lang=en] .letter h1 .en{font-size:1em}
+html[lang=en] .letter p{font-family:var(--lat);font-size:max(14px,calc(var(--pw) * .035));line-height:1.7;letter-spacing:0;color:#34333c}
+html[lang=en] .letter .sig{font-family:var(--lat);font-style:italic;letter-spacing:.01em;font-size:max(14px,calc(var(--pw) * .034))}
+html[lang=en] .hud .km small,html[lang=en] .hud .status{font-family:var(--lat);letter-spacing:.08em}
+html[lang=en] .hud .status{font-style:italic;font-size:17px}
+html[lang=en] .ctl button,html[lang=en] .skip{font-family:var(--lat);letter-spacing:.04em}
+@media (max-width:760px), (orientation:portrait) and (max-width:1100px){html[lang=en] .letter h1{font-size:max(28px,calc(var(--pw) * .07))}html[lang=en] .letter p{font-size:max(16px,calc(var(--pw) * .036))}html[lang=en] .letter .sig{font-size:max(15px,calc(var(--pw) * .034))}}
+@media (max-width:520px){
+  .env{aspect-ratio:1.05;gap:10px}
+  .env .name{font-size:min(19vw,84px)}
+  .stamp{width:50px;height:60px;top:20px;right:20px;padding:4px}
+  .stamp .in svg{width:22px;height:22px}
+}
+/* short landscape (phones turned sideways) */
+@media (max-height:560px) and (orientation:landscape){
+  :root{--pw:min(40vw, calc((100vh - 100px) / 1.38))}
+  .panel.letter{overflow-y:auto;background:var(--paper) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .06 0'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>");background-attachment:local}
+  .panel.letter::after,.panel.letter>.inner-frame{display:none}
+  .letter .wrap{position:relative;inset:auto;min-height:100%;justify-content:flex-start;padding:calc(var(--pw) * .1) calc(var(--pw) * .09)}
+  .letter .wrap::before{content:"";position:absolute;inset:calc(var(--pw) * .03);border:1px solid rgba(201,162,78,.5);pointer-events:none}
+  .letter h1,html[lang=en] .letter h1{font-size:max(20px,calc(var(--pw) * .074))}
+  .letter p,html[lang=en] .letter p{font-size:13px;line-height:1.6}
+  .letter .sig,html[lang=en] .letter .sig{font-size:13px}
+  .env{width:min(70vw,460px)}
+  .ticket .mid{padding:14px 20px 10px}.ticket .bar{height:20px;margin:8px 20px 12px}
+  .ctl{bottom:8px}.skip{bottom:8px}
+  .hud{bottom:52px}.hud .km{font-size:32px}.hud .status{margin-top:4px}
+}
+/* music toggle */
+.music{position:fixed;top:14px;right:14px;z-index:45;width:40px;height:40px;border-radius:50%;border:1px solid rgba(238,241,247,.25);background:rgba(8,13,32,.8);display:grid;place-items:center;color:var(--gold-2);opacity:0;pointer-events:none;transition:opacity .4s}
+.music.on{opacity:1;pointer-events:auto}
+.music svg{width:18px;height:18px}
+.music .bars{display:flex;gap:2px;align-items:flex-end;height:14px}
+.music .bars i{width:2.5px;background:currentColor;border-radius:1px;animation:eq 1s ease-in-out infinite}
+.music .bars i:nth-child(2){animation-delay:-.3s}.music .bars i:nth-child(3){animation-delay:-.6s}
+@keyframes eq{0%,100%{height:4px}50%{height:14px}}
+.music.muted .bars i{animation:none;height:3px;opacity:.6}
+.music:focus-visible{outline:2px solid var(--gold-2);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important}}
+</style>
+</head>
+<body>
+<div class="sky"></div>
+<canvas id="stars"></canvas>
+<canvas id="snow"></canvas>
+
+
+<section class="act on" id="act1">
+  <div class="env" id="env" role="button" tabindex="0" aria-label="Open the card">
+    <div class="postmark" aria-hidden="true">TAIPEI<br>25 DEC<br>2026</div>
+    <div class="stamp" aria-hidden="true"><div class="in" id="stampIn"><svg viewBox="0 0 24 24" fill="none" stroke="#d6b46a" stroke-width="1.2"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg></div></div>
+    <div class="to" data-i="envTo"></div>
+    <div class="name">Stephen</div>
+    <div class="from" data-i="envFrom"></div>
+    <div class="open" data-i="open"></div>
+  </div>
+</section>
+
+
+<section class="act" id="act2">
+  <div class="ticket" id="ticket">
+    <div class="top"><span data-i="pass"></span><span>Travel Friends Air</span></div>
+    <div class="mid">
+      <div><div class="code">JEF</div><div class="city" data-i="jef"></div></div>
+      <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 12h16M14 6l6 6-6 6"/></svg>
+      <div style="text-align:right"><div class="code">TPE</div><div class="city" data-i="tpe"></div></div>
+    </div>
+    <div class="tear"></div>
+    <div class="bot"><div><span data-i="dateL"></span><b data-i="date"></b></div><div><span data-i="seatL"></span><b data-i="seat"></b></div><div><span data-i="gateL"></span><b data-i="gate"></b></div></div>
+    <div class="bar"></div>
+    <div class="boarded" id="boarded" data-i="boarded"></div>
+  </div>
+</section>
+
+
+<section class="act" id="act3">
+  <svg id="map" viewBox="0 0 1536 1024" aria-hidden="true">
+    <image href="map.jpg" x="0" y="0" width="1536" height="1024"/>
+    <path id="route" class="ghost" d="M1238 462 C 1120 60, 330 130, 136 574"/>
+    <path id="glow" class="glow" d="M1238 462 C 1120 60, 330 130, 136 574"/>
+    <path id="trail" class="trail" d="M1238 462 C 1120 60, 330 130, 136 574"/>
+    <g id="cityA" opacity="0">
+      <circle class="ring" cx="1238" cy="462" r="16" opacity=".6"/><circle class="dot" cx="1238" cy="462" r="6"/>
+      <text class="lbl-zh" x="1238" y="512" text-anchor="middle">Jefferson City</text>
+      <text class="lbl-en" x="1238" y="536" text-anchor="middle">Missouri, USA</text>
+    </g>
+    <g id="cityB" opacity="0">
+      <circle id="ping" class="ring" cx="136" cy="574" r="16" opacity=".6"/><circle id="tpeDot" class="dot" cx="136" cy="574" r="6"/>
+      <text class="lbl-zh" x="190" y="584" text-anchor="start">Taipei</text>
+      <text class="lbl-en" x="190" y="608" text-anchor="start">Taiwan</text>
+    </g>
+    <g id="plane" opacity="0" visibility="hidden">
+      <!-- nose points along +x so autoRotate follows the route -->
+      <g transform="rotate(180) scale(1.7)">
+        <path d="M-18 0 L-6 -2 L2 -12 L6 -12 L3 -2 L14 -1.5 L17 -4 L20 -4 L18 0 L20 4 L17 4 L14 1.5 L3 2 L6 12 L2 12 L-6 2 Z" fill="#fff" stroke="rgba(10,16,36,.55)" stroke-width=".8" stroke-linejoin="round"/>
+      </g>
+    </g>
+  </svg>
+  <div class="shade"></div>
+  <div class="hud" id="hud"><div class="km"><span id="km">0</span><small data-i="kmU"></small></div><div class="status" id="status">Taking off</div></div>
+  <div class="dim" id="dim"></div>
+
+  <div class="fly" id="fly">
+    <div class="spread" id="spread">
+      <!-- inside right: letter -->
+      <div class="panel letter paper">
+        <div class="inner-frame"></div>
+        <div class="wrap" id="letter">
+          <div class="mphoto"><img src="card.jpg" alt="Stephen and me, Christmas edition"></div>
+          <h1 class="ln"><span data-i="hi"></span><span class="en">Stephen</span></h1>
+          <div class="rule ln"></div>
+          <p class="ln" data-i="p1"></p>
+          <p class="ln" data-i="p2"></p>
+          <p class="ln" data-i="p3"></p>
+          <div class="sig ln" data-i="sig"></div>
+        </div>
+      </div>
+      <!-- cover: front = card cover, back = inside left (photo) -->
+      <div class="cover" id="cover">
+        <div class="face front cv">
+          <div class="inner-frame"></div>
+          <div class="wrap">
+            <svg class="flake" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M24 4v40M6.7 14l34.6 20M6.7 34l34.6-20"/><path d="M24 4l-4 4M24 4l4 4M24 44l-4-4M24 44l4-4M6.7 14l5.4.5M6.7 14l1.7 5.2M41.3 34l-5.4-.5M41.3 34l-1.7-5.2M6.7 34l1.7-5.2M6.7 34l5.4-.5M41.3 14l-1.7 5.2M41.3 14l-5.4.5"/><circle cx="24" cy="24" r="3"/></svg>
+            <div class="en">Merry Christmas</div>
+                        <div class="rule"></div>
+            <div class="to" data-i="cvTo"></div>
+          </div>
+          <div class="tap" id="tap" data-i="cvFrom"></div>
+        </div>
+        <div class="face back pl paper">
+          <div class="inner-frame"></div>
+          <div class="wrap">
+            <div class="polar">
+              <div class="tape"></div>
+              <div class="pimg"><img src="card.jpg" alt="Stephen and me, Christmas edition"><div id="orbs"></div><div class="pglass" id="pglass"></div></div>
+              <div class="pcap">Travel friends, Christmas 2026</div>
+            </div>
+            <div class="leg"><b data-i="jef"></b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 12h16M14 6l6 6-6 6"/></svg><b data-i="tpe"></b><span data-i="dist"></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<button class="skip" id="skip" data-i="skip"></button>
+<button class="music" id="musicBtn" aria-label="Mute music"><span class="bars"><i></i><i></i><i></i></span></button>
+<div class="ctl" id="ctl">
+  <button id="replay" data-i="replay"></button>
+  <button id="snowBtn"></button>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/MotionPathPlugin.min.js"></script>
+<script>
+(function(){
+  gsap.registerPlugin(MotionPathPlugin);
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var DPR=Math.min(1.5,window.devicePixelRatio||1);
+  function isPhone(){return matchMedia('(max-width:760px), (orientation:portrait) and (max-width:1100px)').matches}
+  var snowOn=true;
+  var T={
+    en:{title:'Merry Christmas, Stephen',envTo:'A Christmas card for',envFrom:'from the other side of the Pacific',open:'OPEN',
+      pass:'BOARDING PASS',jef:'Jefferson City',tpe:'Taipei',dateL:'Date',date:'Dec 25',seatL:'Seat',seat:'Next to you',gateL:'Gate',gate:'Anywhere',
+      boarded:'BOARDED<small>JEF → TPE</small>',kmU:'km',s0:'Taking off',s1:'Crossing the Pacific',s2:'Approaching Taipei',s3:'Landed in Taipei',
+      cvTo:'FOR STEPHEN',cvFrom:'FROM TAIPEI',dist:'12,118 km',hi:'Merry Christmas,',
+      p1:'Half a world sits between Missouri and Taipei 101. This year, the distance between us didn’t feel quite so far.',
+      p2:'I hope your Christmas is peaceful, warm, and filled with good food.',
+      p3:'You treated me to apple tea in Missouri. Now it’s my turn: when you’re in Taipei, the strawberry drink is on me.',
+      sig:'With gratitude, from the other side of the Pacific.',
+      skip:'Skip to the card',replay:'Play again',snowOff:'Snow off',snowOn:'Snow on'},
+    zh:{title:'聖誕節快樂，Stephen',envTo:'一張聖誕卡，給',envFrom:'來自太平洋的另一端',open:'打開',
+      pass:'登機證',jef:'傑佛遜市',tpe:'台北',dateL:'日期',date:'12 月 25 日',seatL:'座位',seat:'你旁邊',gateL:'登機門',gate:'隨時都行',
+      boarded:'已登機<small>Boarded</small>',kmU:'公里',s0:'起飛',s1:'飛越太平洋',s2:'即將降落台北',s3:'已降落台北',
+      cvTo:'給 STEPHEN',cvFrom:'寄自 台北',dist:'12,118 公里',hi:'聖誕節快樂，',
+      p1:'密蘇里到台北 101，隔著半個地球。<br>但這一年，我們之間的距離，好像沒有那麼遠了。',
+      p2:'祝你的聖誕節平靜、溫暖，餐桌上滿是好吃的。',
+      p3:'上次在密蘇里，你請我喝蘋果茶；<br>這次換我了，你來台北，草莓飲料我請。',
+      sig:'來自太平洋的另一端，滿懷感謝。',
+      skip:'直接看卡片',replay:'重新播放',snowOff:'關閉飄雪',snowOn:'開啟飄雪'}
+  };
+  var LANG='en';
+  function t(k){return T[LANG][k]}
+  function applyLang(){
+    document.documentElement.lang='en';
+    document.title=t('title');
+    document.querySelectorAll('[data-i]').forEach(function(el){el.innerHTML=t(el.getAttribute('data-i'))});
+    document.getElementById('snowBtn').textContent=snowOn?t('snowOff'):t('snowOn');
+    var st=document.getElementById('status');if(st&&st.dataset.k)st.textContent=t(st.dataset.k);
+  }
+  function setStatus(k){var el=document.getElementById('status');el.dataset.k=k;el.textContent=t(k)}
+
+
+  /* 星空（只畫一次） */
+  var sc=document.getElementById('stars');
+  function drawStars(){var w=innerWidth,h=innerHeight;sc.width=w*DPR;sc.height=h*DPR;sc.style.width=w+'px';sc.style.height=h+'px';
+    var x=sc.getContext('2d');x.scale(DPR,DPR);x.fillStyle='#eef1f7';
+    for(var i=0;i<170;i++){x.globalAlpha=.2+Math.random()*.6;x.beginPath();x.arc(Math.random()*w,Math.random()*h*.8,Math.random()*1.1+.2,0,6.28);x.fill()}}
+  drawStars();
+
+  /* 飄雪 */
+  var nc=document.getElementById('snow'),nx=nc.getContext('2d'),flakes=[],SW,SH;
+  function sizeSnow(){SW=innerWidth;SH=innerHeight;nc.width=SW*DPR;nc.height=SH*DPR;nc.style.width=SW+'px';nc.style.height=SH+'px';nx.setTransform(DPR,0,0,DPR,0,0)}
+  sizeSnow();
+  for(var i=0;i<(innerWidth<700?35:60);i++)flakes.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:.8+Math.random()*2.2,v:.3+Math.random()*.7,d:Math.random()*100,a:.25+Math.random()*.5});
+  (function snow(t){requestAnimationFrame(snow);nx.clearRect(0,0,SW,SH);if(!snowOn)return;nx.fillStyle='#fff';
+    for(var j=0;j<flakes.length;j++){var f=flakes[j];nx.globalAlpha=f.a;nx.beginPath();nx.arc(f.x,f.y,f.r,0,6.28);nx.fill();f.y+=f.v;f.x+=Math.sin((t||0)/1400+f.d)*.3;if(f.y>SH+4){f.y=-4;f.x=Math.random()*SW}}})(0);
+
+  /* 地圖 */
+  var map=document.getElementById('map');
+  var panMode=false;
+  function fitMap(){
+    panMode=innerWidth/innerHeight<1.25;
+    if(panMode){map.setAttribute('preserveAspectRatio','xMidYMid meet');map.style.width=Math.round(innerHeight*1.5)+'px';map.style.right='auto'}
+    else{map.setAttribute('preserveAspectRatio','xMidYMid slice');map.style.width='';gsap.set(map,{x:0})}
+    panTo(lastPanX);
+  }
+  var lastPanX=1238;
+  function panTo(svgX){lastPanX=svgX;if(!panMode)return;var sc=innerHeight/1024,w=innerHeight*1.5;
+    var tx=Math.min(0,Math.max(innerWidth-w,innerWidth/2-svgX*sc));gsap.set(map,{x:tx})}
+  gsap.ticker.add(function(){if(panMode&&flying){panTo(gsap.getProperty('#plane','x'))}});
+  var flying=false;
+  fitMap();
+  function taipeiOnScreen(){var r=document.getElementById('tpeDot').getBoundingClientRect();return {x:r.left+r.width/2,y:r.top+r.height/2}}
+
+  /* 照片光點 */
+  var orbs=document.getElementById('orbs');
+  for(var k=0;k<10;k++){var o=document.createElement('div');o.className='orb';var s=10+Math.random()*34;
+    o.style.cssText='width:'+s+'px;height:'+s+'px;left:'+(Math.random()*92)+'%;top:'+(35+Math.random()*65)+'%;animation-duration:'+(6+Math.random()*6)+'s;animation-delay:-'+(Math.random()*10)+'s;opacity:0';
+    if(Math.random()<.35)o.style.background='radial-gradient(circle,rgba(255,255,255,.5),rgba(255,255,255,0) 70%)';
+    orbs.appendChild(o)}
+
+  function chime(){try{var a=new (window.AudioContext||window.webkitAudioContext)();[659,784,988,1319].forEach(function(f,i){var o=a.createOscillator(),g=a.createGain();o.type='triangle';o.frequency.value=f;var t=a.currentTime+i*.14;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.05,t+.02);g.gain.exponentialRampToValueAtTime(.0005,t+.9);o.connect(g).connect(a.destination);o.start(t);o.stop(t+1)})}catch(e){}}
+
+
+  /* ===== Music: "Christmas Eve Flight to Taipei" (made with Suno) ===== */
+  var audio=new Audio('music.mp3');audio.loop=true;audio.preload='auto';audio.volume=0;
+  var musicOn=true,fadeTw=null,VOL=.8;
+  function fadeTo(v,d,cb){if(fadeTw)fadeTw.kill();fadeTw=gsap.to(audio,{volume:v,duration:d,ease:'sine.inOut',onComplete:cb})}
+  var musicBtn=document.getElementById('musicBtn');
+  function startMusic(){
+    musicBtn.classList.add('on');
+    if(!musicOn)return;
+    if(audio.paused){try{audio.currentTime=0}catch(e){}var p=audio.play();if(p&&p.catch)p.catch(function(){})}
+    fadeTo(VOL,1.5);
+  }
+  musicBtn.addEventListener('click',function(){musicOn=!musicOn;musicBtn.classList.toggle('muted',!musicOn);musicBtn.setAttribute('aria-label',musicOn?'Mute music':'Play music');
+    if(musicOn){var p=audio.play();if(p&&p.catch)p.catch(function(){});fadeTo(VOL,.6)}else{fadeTo(0,.4,function(){audio.pause()})}});
+  document.addEventListener('visibilitychange',function(){if(document.hidden)audio.pause();else if(musicOn&&musicBtn.classList.contains('on')){var p=audio.play();if(p&&p.catch)p.catch(function(){})}});
+
+  /* 時間軸 */
+  var acts=[1,2,3].map(function(i){return document.getElementById('act'+i)});
+  var env=document.getElementById('env'),ctl=document.getElementById('ctl'),skip=document.getElementById('skip'),kmEl=document.getElementById('km'),statusEl=document.getElementById('status');
+  var trail=document.getElementById('trail'),glow=document.getElementById('glow'),LEN=trail.getTotalLength();
+  var fly=document.getElementById('fly'),spread=document.getElementById('spread'),cover=document.getElementById('cover');
+  function show(i){acts.forEach(function(a,k){a.classList.toggle('on',k===i)})}
+  function pw(){return fly.getBoundingClientRect().width/(isPhone()?1:2)}
+  var tl;
+  function reset(){
+    gsap.set(env,{clearProps:'all'});
+    gsap.set('#ticket',{y:60,opacity:0,rotation:-3,x:0});gsap.set('#boarded',{opacity:0,scale:1.8,rotation:-14});
+    gsap.set([trail,glow],{strokeDasharray:LEN,strokeDashoffset:LEN});
+    gsap.set('#plane',{opacity:0,scale:1,x:1238,y:462,rotation:-106});flying=false;panTo(1238);gsap.set(['#cityA','#cityB'],{opacity:0});gsap.set('#hud',{opacity:0,y:10});
+    gsap.set('#ping',{attr:{r:16},opacity:.6});gsap.set('#dim',{opacity:0});
+    gsap.set(fly,{opacity:0,x:0,y:0,scale:1});
+    gsap.set(spread,{x:isPhone()?0:-pw()/2});
+    gsap.set(cover,{rotationY:0,opacity:1,transformPerspective:2600});cover.classList.remove('turned');fly.classList.remove('live');
+    gsap.set('#tap',{opacity:0});gsap.set('#pglass',{xPercent:-120});
+    gsap.set('#letter .ln',{opacity:0,y:10});
+    kmEl.textContent='0';setStatus('s0');
+    ctl.classList.remove('on');skip.classList.remove('on');
+  }
+
+  function play(){
+    if(tl)tl.kill();fitMap();reset();
+    var F=reduce?.2:6.5,k={v:0};
+    tl=gsap.timeline({defaults:{ease:'power2.inOut'}});
+    tl.to(env,{y:-30,opacity:0,scale:.96,duration:.7,ease:'power2.in'})
+      .call(function(){show(1);skip.classList.add('on')})
+      .to('#ticket',{y:0,opacity:1,rotation:-1,duration:.8,ease:'power3.out'})
+      .to('#boarded',{opacity:1,scale:1,duration:.35,ease:'power4.in'},'+=.5')
+      .to('#ticket',{x:-4,duration:.05,yoyo:true,repeat:3,ease:'none'})
+      .to('#ticket',{y:-80,opacity:0,rotation:2,duration:.7,ease:'power2.in'},'+=.8')
+      .call(function(){show(2)})
+      .fromTo(acts[2],{opacity:0},{opacity:1,duration:.8})
+      .to('#cityA',{opacity:1,duration:.5},'-=.3')
+      .to('#plane',{opacity:1,duration:.3})
+      .to('#hud',{opacity:1,y:0,duration:.5},'<')
+      .addLabel('fly')
+      .call(function(){flying=true},null,'fly')
+      .to('#plane',{duration:F,ease:'sine.inOut',motionPath:{path:'#route',align:'#route',alignOrigin:[.5,.5],autoRotate:true}},'fly')
+      .to([trail,glow],{strokeDashoffset:0,duration:F,ease:'sine.inOut'},'fly')
+      .to(k,{v:12118,duration:F,ease:'sine.inOut',onUpdate:function(){kmEl.textContent=Math.round(k.v).toLocaleString('en-US')}},'fly')
+      .call(function(){setStatus('s1')},null,'fly+='+(F*.18))
+      .call(function(){setStatus('s2')},null,'fly+='+(F*.78))
+      .to('#cityB',{opacity:1,duration:.5},'fly+='+(F*.72))
+      .to('#plane',{scale:.6,opacity:0,duration:.5,ease:'power2.in'},'fly+='+(F-.3))
+      .call(function(){setStatus('s3');flying=false;panTo(136)})
+      .to('#ping',{attr:{r:70},opacity:0,duration:1,ease:'power2.out'})
+      // 卡片從台北浮出
+      .addLabel('card','-=.6')
+      .call(function(){
+        var tp=taipeiOnScreen();
+        gsap.set(spread,{x:isPhone()?0:-pw()/2});
+        gsap.set(fly,{x:tp.x-innerWidth/2,y:tp.y-innerHeight/2,scale:.04,opacity:0});
+      },null,'card')
+      .to('#hud',{opacity:0,duration:.5},'card')
+      .to('#dim',{opacity:.55,duration:1},'card')
+      .to(fly,{x:0,y:0,scale:1,opacity:1,duration:1.3,ease:'power3.out'},'card+=.05')
+      .to('#tap',{opacity:1,duration:.5},'-=.2')
+      .to({},{duration:.9})
+      // 翻開
+      .addLabel('open')
+      .call(function(){skip.classList.remove('on')},null,'open')
+      .to('#tap',{opacity:0,duration:.3},'open')
+      .to('#dim',{opacity:.72,duration:1.4},'open')
+      .add(function(){
+        fly.classList.add('live');
+        if(isPhone()){gsap.to(cover,{rotationY:-120,opacity:0,duration:1.2,ease:'power2.inOut'})}
+        else{gsap.to(cover,{rotationY:-180,duration:1.5,ease:'power2.inOut',onUpdate:function(){cover.classList.toggle('turned',gsap.getProperty(cover,'rotationY')<-90)}});gsap.to(spread,{x:0,duration:1.5,ease:'power2.inOut'})}
+      },'open')
+      .to('#letter .ln',{opacity:1,y:0,duration:.9,stagger:.45,ease:'power2.out'},'open+=1.1')
+      .call(function(){ctl.classList.add('on')});
+  }
+
+  function start(){if(tl&&tl.isActive())return;startMusic();play()}
+  env.addEventListener('click',start);
+  env.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();start()}});
+  skip.addEventListener('click',function(){if(tl){tl.seek('card',false);flying=false;panTo(136)}});
+  document.getElementById('replay').addEventListener('click',function(){if(tl)tl.kill();reset();show(0)});
+  document.getElementById('snowBtn').addEventListener('click',function(){snowOn=!snowOn;this.textContent=snowOn?t('snowOff'):t('snowOn')});
+  addEventListener('resize',function(){drawStars();sizeSnow();fitMap();if(tl&&tl.progress()===1&&!isPhone())gsap.set(spread,{x:0})});
+  applyLang();
+  reset();
+})();
+</script>
+</body>
+</html>
